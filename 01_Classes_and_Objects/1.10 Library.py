@@ -1,18 +1,10 @@
-import importlib.util
-from pathlib import Path
+class Book:
+    """Клас для створення книги."""
 
-
-# Завантажуємо клас Book із завдання 1.4
-шлях = Path(__file__).parent / "1.4 Book.py"
-
-специфікація = importlib.util.spec_from_file_location(
-    "book_module", шлях
-)
-
-модуль = importlib.util.module_from_spec(специфікація)
-специфікація.loader.exec_module(модуль)
-
-Book = модуль.Book
+    def __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self.pages = pages
 
 
 class Library:
@@ -36,7 +28,7 @@ class Library:
         return result
 
     def total_pages(self):
-        """Повертає загальну кількість сторінок."""
+        """Рахує загальну кількість сторінок."""
         total = 0
 
         for book in self.books:
@@ -45,7 +37,7 @@ class Library:
         return total
 
     def longest(self):
-        """Повертає книгу з найбільшою кількістю сторінок."""
+        """Знаходить найдовшу книгу."""
         if len(self.books) == 0:
             return None
 
