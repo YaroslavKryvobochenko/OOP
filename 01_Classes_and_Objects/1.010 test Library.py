@@ -16,18 +16,6 @@ from pathlib import Path
 специфікація.loader.exec_module(модуль)
 
 Library = модуль.Library
-
-
-# Завантажуємо клас Book
-шлях = Path(__file__).parent / "1.4 Book.py"
-
-специфікація = importlib.util.spec_from_file_location(
-    "book_module", шлях
-)
-
-модуль = importlib.util.module_from_spec(специфікація)
-специфікація.loader.exec_module(модуль)
-
 Book = модуль.Book
 
 
@@ -44,7 +32,7 @@ class TestLibrary(unittest.TestCase):
         self.assertEqual(len(бібліотека.books), 1)
 
     def test_find_by_author(self):
-        """Перевірка пошуку за автором."""
+        """Перевірка пошуку книг за автором."""
         бібліотека = Library()
 
         книга1 = Book("Кобзар", "Тарас Шевченко", 200)
@@ -53,10 +41,9 @@ class TestLibrary(unittest.TestCase):
         бібліотека.add(книга1)
         бібліотека.add(книга2)
 
-        self.assertEqual(
-            бібліотека.find("Тарас Шевченко"),
-            [книга1]
-        )
+        результат = бібліотека.find("Тарас Шевченко")
+
+        self.assertEqual(результат, [книга1])
 
     def test_total_pages(self):
         """Перевірка загальної кількості сторінок."""
