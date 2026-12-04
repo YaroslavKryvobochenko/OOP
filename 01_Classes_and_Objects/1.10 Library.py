@@ -1,3 +1,20 @@
+import importlib.util
+from pathlib import Path
+
+
+# Завантажуємо клас Book із завдання 1.4
+шлях = Path(__file__).parent / "1.4 Book.py"
+
+специфікація = importlib.util.spec_from_file_location(
+    "book_module", шлях
+)
+
+модуль = importlib.util.module_from_spec(специфікація)
+специфікація.loader.exec_module(модуль)
+
+Book = модуль.Book
+
+
 class Library:
     """Клас для роботи з бібліотекою."""
 
@@ -10,38 +27,38 @@ class Library:
 
     def find(self, author):
         """Знаходить книги за автором."""
-        return [
-            book for book in self.books
-            if book.author == author
-        ]
+        result = []
+
+        for book in self.books:
+            if book.author == author:
+                result.append(book)
+
+        return result
 
     def total_pages(self):
-        """Обчислює загальну кількість сторінок."""
-        return sum(book.pages for book in self.books)
+        """Повертає загальну кількість сторінок."""
+        total = 0
+
+        for book in self.books:
+            total += book.pages
+
+        return total
 
     def longest(self):
-        """Повертає найдовшу книгу."""
-        if not self.books:
+        """Повертає книгу з найбільшою кількістю сторінок."""
+        if len(self.books) == 0:
             return None
 
-        return max(self.books, key=lambda book: book.pages)
+        longest_book = self.books[0]
+
+        for book in self.books:
+            if book.pages > longest_book.pages:
+                longest_book = book
+
+        return longest_book
 
 
 if __name__ == "__main__":
-    from pathlib import Path
-    import importlib.util
-
-    шлях = Path(__file__).parent / "1.4 Book.py"
-
-    специфікація = importlib.util.spec_from_file_location(
-        "book_module", шлях
-    )
-
-    модуль = importlib.util.module_from_spec(специфікація)
-    специфікація.loader.exec_module(модуль)
-
-    Book = модуль.Book
-
     бібліотека = Library()
 
     книга1 = Book("Кобзар", "Тарас Шевченко", 200)
