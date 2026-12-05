@@ -71,7 +71,6 @@ class Payroll:
     def process(self, employee, strategy):
         """Розраховує зарплату, зберігає працівника та формує лист."""
         salary = strategy.calculate(employee)
-
         self.repository.save(employee)
 
         payslip = self.formatter.format(employee, salary)
@@ -88,4 +87,16 @@ class DirectorSalary(SalaryStrategy):
 
 
 if __name__ == "__main__":
-    employee = Employee("Іван", "Developer", 300
+    employee = Employee("Іван", "Developer", 30000)
+
+    repository = EmployeeRepository()
+    formatter = PayslipFormatter()
+
+    payroll = Payroll(repository, formatter)
+
+    salary, payslip = payroll.process(
+        employee,
+        DeveloperSalary()
+    )
+
+    print(payslip)
