@@ -3,10 +3,12 @@ class Circle:
     """Коло."""
 
     def __init__(self, radius):
+        if radius <= 0:
+            raise ValueError("Радіус має бути додатним")
         self.radius = radius
 
     def area(self):
-        """Повертає площу кола."""
+        """Обчислює площу кола."""
         return 3.14 * self.radius ** 2
 
 
@@ -14,11 +16,13 @@ class Rectangle:
     """Прямокутник."""
 
     def __init__(self, width, height):
+        if width <= 0 or height <= 0:
+            raise ValueError("Сторони мають бути додатними")
         self.width = width
         self.height = height
 
     def area(self):
-        """Повертає площу прямокутника."""
+        """Обчислює площу прямокутника."""
         return self.width * self.height
 
 
@@ -26,47 +30,63 @@ class Square:
     """Квадрат."""
 
     def __init__(self, side):
+        if side <= 0:
+            raise ValueError("Сторона має бути додатною")
         self.side = side
 
     def area(self):
-        """Повертає площу квадрата."""
+        """Обчислює площу квадрата."""
         return self.side ** 2
 
 
 class ShapeFactory:
-    """Factory — створює фігури через реєстр."""
+    """Створює фігури за назвою."""
 
     creators = {
         "circle": Circle,
-        "rect": Rectangle,
+        "rectangle": Rectangle,
         "square": Square
     }
 
     @classmethod
-    def register(cls, kind, creator):
-        """Реєструє новий тип фігури."""
-        cls.creators[kind] = creator
+    def register(cls, name, creator):
+        """Додає новий тип фігури."""
+        cls.creators[name] = creator
 
     @classmethod
-    def create(cls, kind, *args):
-        """Створює фігуру за назвою."""
-        if kind not in cls.creators:
-            raise ValueError("Невідомий тип фігури")
+    def create(cls, name, *args):
+        """Створює потрібну фігуру."""
+        if name not in cls.creators:
+            raise ValueError("Невідома фігура")
 
-        return cls.creators[kind](*args)
+        return cls.creators[name](*args)
 
 
-# Розширення: додаємо трикутник без зміни фабрики
+# Розширення фабрики
 class Triangle:
-    """Трикутник."""
+    """Трикутник за основою та висотою."""
 
     def __init__(self, base, height):
+        if base <= 0 or height <= 0:
+            raise ValueError("Розміри мають бути додатними")
         self.base = base
         self.height = height
 
     def area(self):
-        """Повертає площу трикутника."""
+        """Обчислює площу трикутника."""
         return self.base * self.height / 2
 
 
 ShapeFactory.register("triangle", Triangle)
+
+
+# Приклад роботи
+circle = ShapeFactory.create("circle", 2)
+rectangle = ShapeFactory.create("rectangle", 3, 4)
+square = ShapeFactory.create("square", 5)
+triangle = ShapeFactory.create("triangle", 6, 4)
+
+print("Площа кола:", circle.area())
+print("Площа прямокутника:", rectangle.area())
+print("Площа квадрата:", square.area())
+print("Площа трикутника:", triangle.area())
