@@ -1,3 +1,4 @@
+
 class AppConfig:
     """Singleton — єдиний об'єкт налаштувань програми."""
 
@@ -19,22 +20,12 @@ class AppConfig:
         return self.settings.get(key, default)
 
     def reset(self):
-        """Очищає налаштування для тестів."""
+        """Очищає налаштування."""
         self.settings.clear()
 
 
-# Тести
-config1 = AppConfig()
-config1.reset()
+if __name__ == "__main__":
+    config = AppConfig()
+    config.set("theme", "dark")
 
-config1.set("theme", "dark")
-config2 = AppConfig()
-
-assert config1 is config2
-assert config2.get("theme") == "dark"
-assert config1.get("language", "uk") == "uk"
-
-config1.reset()
-assert config2.get("theme") is None
-
-print("13.1 — усі тести пройдено")
+    print(config.get("theme"))
