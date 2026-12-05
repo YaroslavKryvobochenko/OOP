@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Pizza:
-    """Builder — готова незмінна піца."""
+    """Готова незмінна піца."""
 
     size: str
     sauce: str
@@ -20,27 +20,30 @@ class PizzaBuilder:
         self._toppings = []
 
     def size(self, value):
-        """Встановлює розмір."""
+        """Встановлює розмір піци."""
+        if not value:
+            raise ValueError("Вкажіть розмір")
         self._size = value
         return self
 
     def sauce(self, value):
         """Встановлює соус."""
+        if not value:
+            raise ValueError("Вкажіть соус")
         self._sauce = value
         return self
 
     def topping(self, value):
         """Додає начинку."""
+        if not value:
+            raise ValueError("Вкажіть начинку")
         self._toppings.append(value)
         return self
 
     def build(self):
-        """Створює піцу після перевірки параметрів."""
-        if not self._size:
-            raise ValueError("Не вказано розмір")
-
-        if not self._sauce:
-            raise ValueError("Не вказано соус")
+        """Створює готову піцу."""
+        if not self._size or not self._sauce:
+            raise ValueError("Не вказано розмір або соус")
 
         return Pizza(
             self._size,
@@ -50,7 +53,7 @@ class PizzaBuilder:
 
 
 class PizzaDirector:
-    """Director — створює піцу за готовими рецептами."""
+    """Створює піцу за готовими рецептами."""
 
     @staticmethod
     def margherita():
@@ -73,3 +76,29 @@ class PizzaDirector:
             .topping("чедер")
             .build()
         )
+
+
+# Розширення: новий рецепт
+class PizzaRecipes:
+    """Додаткові рецепти."""
+
+    @staticmethod
+    def vegetarian():
+        return (
+            PizzaBuilder()
+            .size("велика")
+            .sauce("томатний")
+            .topping("гриби")
+            .topping("перець")
+            .build()
+        )
+
+
+# Приклад роботи
+pizza = PizzaDirector.margherita()
+cheese = PizzaDirector.cheese()
+vegetarian = PizzaRecipes.vegetarian()
+
+print("Піца:", pizza)
+print("Сирна піца:", cheese)
+print("Вегетаріанська піца:", vegetarian)
